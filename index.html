@@ -1,0 +1,246 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Watch Ads and Earn Points</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO -->
+<meta name="description" content="Watch Ads and Earn Points is a reward-based platform where users earn points by viewing sponsor content. Simple, safe, and mobile-friendly.">
+<meta name="keywords" content="watch ads earn points, earn rewards online, ptc ads, ad rewards website">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:#333;
+}
+header {
+  padding:25px;
+  text-align:center;
+  color:white;
+}
+.logo {
+  font-size:26px;
+  font-weight:600;
+  letter-spacing:1px;
+}
+.subtitle {
+  font-size:14px;
+  opacity:.9;
+}
+.container {
+  padding:15px;
+  max-width:480px;
+  margin:auto;
+}
+.card {
+  background: rgba(255,255,255,0.95);
+  padding:18px;
+  border-radius:14px;
+  margin-bottom:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+h3 {
+  margin-top:0;
+  color:#0f2027;
+}
+button {
+  background: linear-gradient(135deg,#43cea2,#185a9d);
+  color:white;
+  border:none;
+  padding:14px;
+  width:100%;
+  font-size:16px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:500;
+}
+button:disabled { opacity:.6; }
+input, select {
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+#adBox a {
+  display:block;
+  background: linear-gradient(135deg,#ff9800,#ff5722);
+  color:white;
+  padding:16px;
+  border-radius:10px;
+  text-align:center;
+  font-weight:600;
+  text-decoration:none;
+}
+.stats {
+  display:flex;
+  justify-content:space-between;
+  font-weight:600;
+}
+.small {
+  font-size:12px;
+  color:#666;
+  text-align:center;
+  margin-top:10px;
+}
+footer {
+  text-align:center;
+  padding:20px;
+  font-size:12px;
+  color:#ddd;
+}
+footer span {
+  opacity:.8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎯 Watch Ads and Earn Points</div>
+  <div class="subtitle">Earn reward points by viewing sponsor content</div>
+</header>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div class="card" id="loginBox">
+<h3>Login</h3>
+<input type="text" id="username" placeholder="Choose a username">
+<button onclick="login()">Continue</button>
+<p class="small">One account per device • No bots allowed</p>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" style="display:none">
+
+<div class="card">
+<h3>Your Balance</h3>
+<div class="stats">
+  <div>Points: <span id="points">0</span></div>
+  <div>Today: <span id="adsToday">0</span>/10</div>
+</div>
+</div>
+
+<div class="card">
+<h3>View Sponsor</h3>
+<div id="adBox">
+<a href="https://www.effectivegatecpm.com/vquths3tb?key=47ebeb1a9823b447d7ab1346f67765b2"
+   target="_blank"
+   onclick="startAd()">
+👉 View Sponsored Content
+</a>
+</div>
+<p id="timer" class="small"></p>
+</div>
+
+<div class="card">
+<h3>Withdraw Points</h3>
+<input type="number" id="withdrawAmount" placeholder="Enter points amount">
+<select>
+<option>TON</option>
+<option>USDT</option>
+</select>
+<input type="text" placeholder="Wallet address">
+<button onclick="withdraw()">Request Withdraw</button>
+<p class="small">Manual review within 24–48 hours</p>
+</div>
+
+<div class="card">
+<h3>Terms & Privacy</h3>
+<p class="small">
+• Users earn virtual reward points for engaging with sponsor content.<br>
+• No forced clicks or automated traffic.<br>
+• Multiple accounts or abuse leads to ban.<br>
+• Withdrawals are manually reviewed.
+</p>
+</div>
+
+</div>
+</div>
+
+<footer>
+<span>© 2025 Watch Ads and Earn Points</span><br>
+<span>Fair use • Secure • Ad-network compliant</span>
+</footer>
+
+<script>
+let maxAds = 10;
+let watching = false;
+let lastAdTime = 0;
+
+let fingerprint = navigator.userAgent + navigator.language;
+if(!localStorage.getItem("fp")){
+  localStorage.setItem("fp", fingerprint);
+}else if(localStorage.getItem("fp") !== fingerprint){
+  alert("Suspicious activity detected");
+}
+
+let today = new Date().toDateString();
+if(localStorage.getItem("date") !== today){
+  localStorage.setItem("date", today);
+  localStorage.setItem("adsToday", 0);
+}
+
+let points = Number(localStorage.getItem("points")) || 0;
+let adsToday = Number(localStorage.getItem("adsToday")) || 0;
+
+document.getElementById("points").innerText = points;
+document.getElementById("adsToday").innerText = adsToday;
+
+function login(){
+  let u = document.getElementById("username").value.trim();
+  if(u.length < 3) return alert("Username must be at least 3 characters");
+  localStorage.setItem("user", u);
+  document.getElementById("loginBox").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+}
+
+function startAd(){
+  let now = Date.now();
+  if(watching) return;
+  if(now - lastAdTime < 15000) return alert("Please wait before next ad");
+  if(adsToday >= maxAds) return alert("Daily limit reached");
+
+  watching = true;
+  lastAdTime = now;
+  let t = 10;
+  document.getElementById("timer").innerText = "Viewing sponsor: " + t + "s";
+
+  let timer = setInterval(()=>{
+    t--;
+    document.getElementById("timer").innerText = "Viewing sponsor: " + t + "s";
+    if(t <= 0){
+      clearInterval(timer);
+      points++;
+      adsToday++;
+      localStorage.setItem("points", points);
+      localStorage.setItem("adsToday", adsToday);
+      document.getElementById("points").innerText = points;
+      document.getElementById("adsToday").innerText = adsToday;
+      document.getElementById("timer").innerText = "Completed! +1 Point";
+      watching = false;
+    }
+  },1000);
+}
+
+function withdraw(){
+  let amt = Number(document.getElementById("withdrawAmount").value);
+  if(amt <= 0 || amt > points) return alert("Invalid amount");
+  points -= amt;
+  localStorage.setItem("points", points);
+  document.getElementById("points").innerText = points;
+  alert("Withdraw request submitted!");
+}
+</script>
+
+</body>
+</html>
